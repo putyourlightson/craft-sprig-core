@@ -26,6 +26,8 @@ use yii\log\Dispatcher;
 /**
  * @property-read ComponentsService $components
  * @property-read RequestsService $requests
+ *
+ * @phpstan-consistent-constructor
  */
 class Sprig extends Module
 {
@@ -55,14 +57,14 @@ class Sprig extends Module
     /**
      * @inheritdoc
      */
-    public static function getInstance(): Sprig
+    public static function getInstance(): static
     {
-        if ($module = Craft::$app->getModule(self::ID)) {
-            /** @var Sprig $module */
+        $module = Craft::$app->getModule(self::ID);
+        if ($module instanceof static) {
             return $module;
         }
 
-        $module = new Sprig(self::ID);
+        $module = new static(self::ID);
         static::setInstance($module);
         Craft::$app->setModule(self::ID, $module);
         Craft::setAlias('@putyourlightson/sprig', __DIR__);
