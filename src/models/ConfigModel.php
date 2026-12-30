@@ -5,9 +5,9 @@
 
 namespace putyourlightson\sprig\models;
 
-use Craft;
 use craft\base\Model;
 use craft\helpers\Json;
+use putyourlightson\sprig\helpers\Security;
 
 /**
  * @since 3.0.0
@@ -32,6 +32,6 @@ class ConfigModel extends Model
         $attributes = array_filter($this->getAttributes());
         $encoded = Json::encode($attributes);
 
-        return Craft::$app->getSecurity()->hashData($encoded);
+        return Security::sign($encoded);
     }
 }

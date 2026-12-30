@@ -6,6 +6,8 @@
 
 use craft\web\Response;
 use craft\web\View;
+use putyourlightson\sprig\helpers\Security;
+use putyourlightson\sprig\models\ConfigModel;
 use putyourlightson\sprig\Sprig;
 use putyourlightson\sprig\test\controllers\TestController;
 use yii\web\BadRequestHttpException;
@@ -20,7 +22,7 @@ beforeEach(function() {
 
 test('Rendering an empty template', function() {
     Craft::$app->getRequest()->setQueryParams([
-        'sprig:config' => Craft::$app->getSecurity()->hashData('{"template":"_empty"}'),
+        'sprig:config' => (new ConfigModel(['template' => '_empty']))->getHashed(),
     ]);
 
     /** @var Response $response */
@@ -37,8 +39,8 @@ test('Rendering component without params throws an exception', function() {
 
 test('Running an action that returns `null`', function() {
     Craft::$app->getRequest()->setQueryParams([
-        'sprig:config' => Craft::$app->getSecurity()->hashData('{"template":"_action"}'),
-        'sprig:action' => Craft::$app->getSecurity()->hashData('sprig-core/test/get-null'),
+        'sprig:config' => (new ConfigModel(['template' => '_action']))->getHashed(),
+        'sprig:action' => Security::sign('sprig-core/test/get-null'),
     ]);
 
     /** @var Response $response */
@@ -56,8 +58,8 @@ test('Running an action that returns `null`', function() {
 
 test('Running an action that returns an array', function() {
     Craft::$app->getRequest()->setQueryParams([
-        'sprig:config' => Craft::$app->getSecurity()->hashData('{"template":"_action"}'),
-        'sprig:action' => Craft::$app->getSecurity()->hashData('sprig-core/test/get-array'),
+        'sprig:config' => (new ConfigModel(['template' => '_action']))->getHashed(),
+        'sprig:action' => Security::sign('sprig-core/test/get-array'),
     ]);
 
     /** @var Response $response */
@@ -75,8 +77,8 @@ test('Running an action that returns an array', function() {
 
 test('Running an action that returns a model', function() {
     Craft::$app->getRequest()->setQueryParams([
-        'sprig:config' => Craft::$app->getSecurity()->hashData('{"template":"_action"}'),
-        'sprig:action' => Craft::$app->getSecurity()->hashData('sprig-core/test/get-model'),
+        'sprig:config' => (new ConfigModel(['template' => '_action']))->getHashed(),
+        'sprig:action' => Security::sign('sprig-core/test/get-model'),
     ]);
 
     /** @var Response $response */
@@ -94,8 +96,8 @@ test('Running an action that returns a model', function() {
 
 test('Running a save action that results in a success', function() {
     Craft::$app->getRequest()->setQueryParams([
-        'sprig:config' => Craft::$app->getSecurity()->hashData('{"template":"_action"}'),
-        'sprig:action' => Craft::$app->getSecurity()->hashData('sprig-core/test/save-success'),
+        'sprig:config' => (new ConfigModel(['template' => '_action']))->getHashed(),
+        'sprig:action' => Security::sign('sprig-core/test/save-success'),
     ]);
 
     /** @var Response $response */
@@ -113,8 +115,8 @@ test('Running a save action that results in a success', function() {
 
 test('Running a save action that results in an error', function() {
     Craft::$app->getRequest()->setQueryParams([
-        'sprig:config' => Craft::$app->getSecurity()->hashData('{"template":"_action"}'),
-        'sprig:action' => Craft::$app->getSecurity()->hashData('sprig-core/test/save-error'),
+        'sprig:config' => (new ConfigModel(['template' => '_action']))->getHashed(),
+        'sprig:action' => Security::sign('sprig-core/test/save-error'),
     ]);
 
     /** @var Response $response */

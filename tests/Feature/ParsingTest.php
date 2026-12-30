@@ -4,6 +4,7 @@
  * Tests the parsing of HTML in components.
  */
 
+use putyourlightson\sprig\helpers\Security;
 use putyourlightson\sprig\Sprig;
 use yii\web\Request;
 
@@ -13,11 +14,12 @@ beforeEach(function() {
 
 test('Parsing tag attributes', function() {
     $html = '<div sprig s-method="post" s-action="a/b/c" s-vals=\'{"limit":1}\'></div>';
+    $signedAction = Security::sign('a/b/c');
 
     expect(Sprig::$core->components->parse($html))
         ->toContain(
             'data-hx-post=',
-            'sprig:action=',
+            'sprig%3Aaction=' . rawurlencode($signedAction),
             'data-hx-headers="{&quot;' . Request::CSRF_HEADER . '&quot;',
             '&quot;limit&quot;:1',
             'data-sprig-parsed',

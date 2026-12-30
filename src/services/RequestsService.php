@@ -10,8 +10,8 @@ use craft\base\Component;
 use craft\helpers\Html;
 use craft\helpers\Json;
 use craft\helpers\StringHelper;
+use putyourlightson\sprig\helpers\Security;
 use putyourlightson\sprig\models\ConfigModel;
-use yii\web\BadRequestHttpException;
 
 /**
  * @property-read array $variables
@@ -89,13 +89,13 @@ class RequestsService extends Component
         }
 
         $actionParam = Craft::$app->getRequest()->getParam('sprig:action');
-        if ($actionParam) {
-            $config->action = Craft::$app->getSecurity()->validateData($actionParam);
+        if ($actionParam !== null) {
+            $config->action = Security::validate($actionParam);
         }
 
         $triggerRefreshSourcesParam = Craft::$app->getRequest()->getParam('sprig:triggerRefreshSources');
-        if ($triggerRefreshSourcesParam) {
-            $config->triggerRefreshSources = Json::decode(Craft::$app->getSecurity()->validateData($triggerRefreshSourcesParam));
+        if ($triggerRefreshSourcesParam !== null) {
+            $config->triggerRefreshSources = Json::decode(Security::validate($triggerRefreshSourcesParam));
         }
 
         return $config;
@@ -214,13 +214,7 @@ class RequestsService extends Component
      */
     public function validateData(mixed $value): string
     {
-        $value = Craft::$app->getSecurity()->validateData($value);
-
-        if ($value === false) {
-            throw new BadRequestHttpException('Submitted data was tampered.');
-        }
-
-        return $value;
+        return Security::validate($value);
     }
 
     /**

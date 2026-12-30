@@ -5,6 +5,7 @@
  */
 
 use craft\helpers\Html;
+use putyourlightson\sprig\models\ConfigModel;
 use putyourlightson\sprig\services\ComponentsService;
 use putyourlightson\sprig\Sprig;
 use putyourlightson\sprig\variables\SprigVariable;
@@ -53,7 +54,7 @@ test('Trigger events after swap', function() {
 describe('Sprig request', function() {
     beforeEach(function() {
         Craft::$app->getRequest()->setQueryParams([
-            'sprig:config' => Craft::$app->getSecurity()->hashData('{"template":"test"}'),
+            'sprig:config' => (new ConfigModel(['template' => 'test']))->getHashed(),
         ]);
         Craft::$app->getRequest()->getHeaders()->set('HX-Request', true);
         Sprig::$core->requests->resetOobSwapSources();

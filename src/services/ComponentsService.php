@@ -21,6 +21,7 @@ use putyourlightson\sprig\errors\FriendlyInvalidVariableException;
 use putyourlightson\sprig\events\ComponentEvent;
 use putyourlightson\sprig\helpers\Console;
 use putyourlightson\sprig\helpers\Html;
+use putyourlightson\sprig\helpers\Security;
 use putyourlightson\sprig\models\ConfigModel;
 use putyourlightson\sprig\plugin\components\SprigPlayground;
 use putyourlightson\sprig\Sprig;
@@ -133,7 +134,7 @@ class ComponentsService extends BaseComponent
      *
      * @since 2.6.0
      */
-    public const HTMX_VERSION = '2.0.10';
+    public const HTMX_VERSION = '2.0.11';
 
     /**
      * @var string|null
@@ -442,7 +443,7 @@ class ComponentsService extends BaseComponent
 
         $action = $this->getSprigAttributeValue($attributes, 'action');
         if ($action) {
-            $params['sprig:action'] = Craft::$app->getSecurity()->hashData($action);
+            $params['sprig:action'] = Security::sign($action);
         }
 
         $attributes[self::HTMX_PREFIX . $method] = $this->getSprigActionUrl($params);
