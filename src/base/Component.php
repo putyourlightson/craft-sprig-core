@@ -10,6 +10,7 @@ use craft\base\Component as BaseComponent;
 use craft\helpers\Html;
 use craft\helpers\Json;
 use craft\web\View;
+use putyourlightson\sprig\helpers\Security;
 use putyourlightson\sprig\services\ComponentsService;
 use putyourlightson\sprig\Sprig;
 
@@ -286,7 +287,7 @@ abstract class Component extends BaseComponent implements ComponentInterface
 
         $id = Sprig::$core->requests->getValidatedParam('sprig:id');
         $triggerRefreshSources[] = '#' . $id;
-        $variables['sprig:triggerRefreshSources'] = Craft::$app->getSecurity()->hashData(Json::encode($triggerRefreshSources));
+        $variables['sprig:triggerRefreshSources'] = Security::sign(Json::encode($triggerRefreshSources));
 
         foreach ($variables as $name => $value) {
             $values[] = Html::hiddenInput($name, $value);

@@ -21,6 +21,7 @@ use putyourlightson\sprig\errors\FriendlyInvalidVariableException;
 use putyourlightson\sprig\events\ComponentEvent;
 use putyourlightson\sprig\helpers\Console;
 use putyourlightson\sprig\helpers\Html;
+use putyourlightson\sprig\helpers\Security;
 use putyourlightson\sprig\plugin\components\SprigPlayground;
 use putyourlightson\sprig\Sprig;
 use Twig\Markup;
@@ -133,7 +134,7 @@ class ComponentsService extends BaseComponent
      *
      * @since 2.6.0
      */
-    public const HTMX_VERSION = '2.0.10';
+    public const HTMX_VERSION = '2.0.11';
 
     /**
      * @var string|null
@@ -212,7 +213,7 @@ class ComponentsService extends BaseComponent
         $values = [];
 
         $siteId = Craft::$app->getSites()->getCurrentSite()->id;
-        $values['sprig:siteId'] = Craft::$app->getSecurity()->hashData((string)$siteId);
+        $values['sprig:siteId'] = Security::sign((string)$siteId);
 
         $mergedVariables = array_merge(
             $variables,
@@ -238,7 +239,7 @@ class ComponentsService extends BaseComponent
 
         // Fall back to a random ID that does not start with a digit (to avoid a JS error)
         $id = $attributes['id'] ?? ('component-' . StringHelper::randomString(6));
-        $values['sprig:id'] = Craft::$app->getSecurity()->hashData($id);
+        $values['sprig:id'] = Security::sign($id);
 
         $componentObject = $this->createObject($value, $mergedVariables);
 
@@ -254,7 +255,7 @@ class ComponentsService extends BaseComponent
 
             // Unset the component type, so that nested components will work.
             // https://github.com/putyourlightson/craft-sprig/issues/243
-            $values['sprig:component'] = Craft::$app->getSecurity()->hashData('');
+            $values['sprig:component'] = Security::sign('');
 
             $renderedContent = Craft::$app->getView()->renderTemplate($value, $mergedVariables);
         }
@@ -273,7 +274,7 @@ class ComponentsService extends BaseComponent
 
         $content = $this->parse($renderedContent);
 
-        $values['sprig:' . $type] = Craft::$app->getSecurity()->hashData($value);
+        $values['sprig:' . $type] = Security::sign($value);
 
         foreach ($variables as $name => $variable) {
             $this->validateVariable($name, $variable);
@@ -460,7 +461,7 @@ class ComponentsService extends BaseComponent
 
         $action = $this->getSprigAttributeValue($attributes, 'action');
         if ($action) {
-            $params['sprig:action'] = Craft::$app->getSecurity()->hashData($action);
+            $params['sprig:action'] = Security::sign($action);
         }
 
         $attributes[self::HTMX_PREFIX . $method] = $this->getSprigActionUrl($params);
@@ -615,7 +616,7 @@ class ComponentsService extends BaseComponent
             $value = Json::encode($value);
         }
 
-        return Craft::$app->getSecurity()->hashData($value);
+        return Security::sign((string)$value);
     }
 
     /**

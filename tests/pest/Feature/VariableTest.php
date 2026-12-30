@@ -5,6 +5,7 @@
  */
 
 use craft\helpers\Html;
+use putyourlightson\sprig\helpers\Security;
 use putyourlightson\sprig\services\ComponentsService;
 use putyourlightson\sprig\Sprig;
 use putyourlightson\sprig\variables\SprigVariable;
@@ -52,7 +53,7 @@ test('Trigger events after swap', function() {
 
 describe('Sprig request', function() {
     beforeEach(function() {
-        Craft::$app->getRequest()->setQueryParams(['sprig:template' => Craft::$app->getSecurity()->hashData('test')]);
+        Craft::$app->getRequest()->setQueryParams(['sprig:template' => Security::sign('test')]);
         Craft::$app->getRequest()->getHeaders()->set('HX-Request', true);
         Sprig::$core->requests->resetOobSwapSources();
     });

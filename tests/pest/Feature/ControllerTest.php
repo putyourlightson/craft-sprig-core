@@ -6,6 +6,7 @@
 
 use craft\web\Response;
 use craft\web\View;
+use putyourlightson\sprig\helpers\Security;
 use putyourlightson\sprig\Sprig;
 use putyourlightson\sprig\test\controllers\TestController;
 use yii\web\BadRequestHttpException;
@@ -20,7 +21,7 @@ beforeEach(function() {
 
 test('Render', function() {
     Craft::$app->getRequest()->setQueryParams([
-        'sprig:template' => Craft::$app->security->hashData('_empty'),
+        'sprig:template' => Security::sign('_empty'),
     ]);
 
     /** @var Response $response */
@@ -32,8 +33,8 @@ test('Render', function() {
 
 test('Render null', function() {
     Craft::$app->getRequest()->setQueryParams([
-        'sprig:template' => Craft::$app->security->hashData('_action'),
-        'sprig:action' => Craft::$app->security->hashData('sprig-core/test/get-null'),
+        'sprig:template' => Security::sign('_action'),
+        'sprig:action' => Security::sign('sprig-core/test/get-null'),
     ]);
 
     /** @var Response $response */
@@ -45,8 +46,8 @@ test('Render null', function() {
 
 test('Render array', function() {
     Craft::$app->getRequest()->setQueryParams([
-        'sprig:template' => Craft::$app->security->hashData('_action'),
-        'sprig:action' => Craft::$app->security->hashData('sprig-core/test/get-array'),
+        'sprig:template' => Security::sign('_action'),
+        'sprig:action' => Security::sign('sprig-core/test/get-array'),
     ]);
 
     /** @var Response $response */
@@ -58,8 +59,8 @@ test('Render array', function() {
 
 test('Render model', function() {
     Craft::$app->getRequest()->setQueryParams([
-        'sprig:template' => Craft::$app->security->hashData('_action'),
-        'sprig:action' => Craft::$app->security->hashData('sprig-core/test/get-model'),
+        'sprig:template' => Security::sign('_action'),
+        'sprig:action' => Security::sign('sprig-core/test/get-model'),
     ]);
 
     /** @var Response $response */
@@ -71,8 +72,8 @@ test('Render model', function() {
 
 test('Controller action success', function() {
     Craft::$app->getRequest()->setQueryParams([
-        'sprig:template' => Craft::$app->security->hashData('_action'),
-        'sprig:action' => Craft::$app->security->hashData('sprig-core/test/save-success'),
+        'sprig:template' => Security::sign('_action'),
+        'sprig:action' => Security::sign('sprig-core/test/save-success'),
     ]);
 
     /** @var Response $response */
@@ -84,8 +85,8 @@ test('Controller action success', function() {
 
 test('Controller action error', function() {
     Craft::$app->getRequest()->setQueryParams([
-        'sprig:template' => Craft::$app->security->hashData('_action'),
-        'sprig:action' => Craft::$app->security->hashData('sprig-core/test/save-error'),
+        'sprig:template' => Security::sign('_action'),
+        'sprig:action' => Security::sign('sprig-core/test/save-error'),
     ]);
 
     /** @var Response $response */

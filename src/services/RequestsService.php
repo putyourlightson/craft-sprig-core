@@ -10,6 +10,7 @@ use craft\base\Component;
 use craft\helpers\Html;
 use craft\helpers\Json;
 use craft\helpers\StringHelper;
+use putyourlightson\sprig\helpers\Security;
 use putyourlightson\sprig\Sprig;
 use yii\web\BadRequestHttpException;
 
@@ -234,13 +235,7 @@ class RequestsService extends Component
      */
     public function validateData(mixed $value): string
     {
-        $value = Craft::$app->getSecurity()->validateData($value);
-
-        if ($value === false) {
-            throw new BadRequestHttpException('Submitted data was tampered.');
-        }
-
-        return $value;
+        return Security::validate($value);
     }
 
     /**
